@@ -7,5 +7,13 @@ resource "aws_bedrockagent_agent_knowledge_base_association" "bedrockagent_agent
   knowledge_base_state = each.value.knowledge_base_state
   agent_version        = each.value.agent_version
   region               = each.value.region
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      update = timeouts.value.update
+    }
+  }
 }
 

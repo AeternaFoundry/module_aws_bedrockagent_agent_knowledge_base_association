@@ -9,6 +9,9 @@ Required:
 Optional:
     - agent_version
     - region
+    - timeouts (block):
+        - create (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -18,6 +21,10 @@ EOT
     knowledge_base_state = string
     agent_version        = optional(string)
     region               = optional(string)
+    timeouts = optional(object({
+      create = optional(string)
+      update = optional(string)
+    }))
   }))
 }
 
